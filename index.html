@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess Master</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <header><i class="fa-solid fa-chess-knight"></i><h1>Chess Master</h1></header>
+  <main>
+    <section class="table">
+      <div id="board" aria-label="Chess board"></div>
+      <p id="status" role="status"></p>
+    </section>
+
+    <aside>
+      <div class="clocks">
+        <div class="clock" id="clockB"><span id="nameB">Black</span><strong id="timeB">10:00</strong></div>
+        <div class="clock" id="clockW"><span id="nameW">White</span><strong id="timeW">10:00</strong></div>
+      </div>
+
+      <div class="options">
+        <label>Mode
+          <select id="mode"><option value="pvp">Two players</option><option value="ai">Vs computer</option></select>
+        </label>
+        <label>Level
+          <select id="level" disabled><option value="0">Easy</option><option value="2" selected>Medium</option></select>
+        </label>
+        <label>Minutes
+          <select id="minutes"><option>5</option><option selected>10</option><option>15</option></select>
+        </label>
+      </div>
+
+      <div class="buttons">
+        <button type="button" id="undo"><i class="fa-solid fa-rotate-left"></i>Undo</button>
+        <button type="button" id="restart"><i class="fa-solid fa-arrows-rotate"></i>Restart</button>
+      </div>
+
+      <h2>Scoreboard</h2>
+      <div class="scores">
+        <div><strong id="scoreW">0</strong><span id="labelW">White wins</span></div>
+        <div><strong id="scoreB">0</strong><span id="labelB">Black wins</span></div>
+        <div><strong id="scoreD">0</strong><span>Draws</span></div>
+      </div>
+
+      <h2>Move history</h2>
+      <ol id="history"></ol>
+    </aside>
+  </main>
+
+  <dialog id="promotion">
+    <p>Promote your pawn to</p>
+    <div id="choices"></div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
